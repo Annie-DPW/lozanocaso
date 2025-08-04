@@ -1,0 +1,152 @@
+:root {
+    --bg-color: #0e0e0e;
+    --second-bg-color: #1a1a1a;
+    --text-color: #f5f5f5;
+    --main-color: #ff5722;
+    --accent-color: #ff3d00;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    min-height: 100vh;
+    background-size: cover;
+    background-color: var(--second-bg-color);
+    color: var(--text-color);
+    
+}
+
+.admin-panel {
+    background-color: rgba(50, 50, 50, 0);
+    padding: 15px;
+    border-radius: 15px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.014);
+    max-width: 300px;
+    margin: 0 auto;
+    color: var(--text-color);
+    
+}
+
+.admin-header h2 {
+    text-align: center;
+    font-size: 1.5rem;
+    color: var(--main-color);
+    margin-bottom: 20px;
+}
+
+.rol {
+    font-size: 0.9rem;
+    color: var(--accent-color);
+}
+
+.admin-nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.admin-nav li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    background-color: var(--second-bg-color);
+    border-radius: 100px;
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+}
+
+.admin-nav li a:hover {
+    background-color: var(--main-color);
+    color: var(--bg-color);
+    transform: translateY(-2px);
+}
+
+
+.sidebar .redes {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 20px;
+}
+
+.sidebar .redes a {
+    color: #ffffff;
+    font-size: 30px;
+    transition: color 0.3s ease;
+}
+
+.sidebar .redes a:hover {
+    color: var(--main-color);
+}
+
+.admin-main {
+    background-image: linear-gradient(rgba(255, 37, 37, 0.3), rgba(0, 0, 0, 0.3)), url('/img/fond02.1.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+
+    flex: 1;
+    padding: 30px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: auto;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+}
+
+
+.toggle-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background-color: var(--second-bg-color);
+    color: var(--text-color);
+    border: none;
+    padding: 10px 12px;
+    border-radius: 5px;
+    z-index: 1001;
+    display: none;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(255, 87, 34, 0.3);
+}
+
+.toggle-btn:hover {
+    background-color: var(--main-color);
+    color: var(--bg-color);
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100%;
+        transform: translateX(-100%);
+        z-index: 1000;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .toggle-btn {
+        display: block;
+    }
+
+    .admin-main {
+        padding: 80px 20px 20px 20px;
+    }
+}

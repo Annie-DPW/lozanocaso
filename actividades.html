@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Administrador de Proyectos</title>
+  <link rel="stylesheet" href="/css/actividades.css">
+  <!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</head>
+<body>
+
+  <h1>Panel de Administración</h1>
+
+  <div class="text-center my-4">
+  <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#uploadModal">
+    ➕ Subir Proyecto
+  </button>
+</div>
+<div class="modal fade" id="uploadModal" tabindex="-1" aria-labelledby="uploadModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title" id="uploadModalLabel">Subir Nuevo Proyecto</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="projectName" class="form-label">Nombre del proyecto</label>
+          <input type="text" id="projectName" class="form-control" placeholder="Ingresa el nombre del proyecto">
+        </div>
+
+        <div class="mb-3">
+          <label for="projectDesc" class="form-label">Descripción</label>
+          <textarea id="projectDesc" class="form-control" rows="3" placeholder="Breve descripción del proyecto"></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label for="projectFile" class="form-label">Seleccionar archivo PDF</label>
+          <input type="file" id="projectFile" class="form-control" accept="application/pdf">
+          <small id="fileNameDisplay" class="text-muted mt-2 d-block"></small>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-danger" onclick="addProject()">Subir Proyecto</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+  <div class="project-list" id="projectList">
+    <h2>Proyectos Subidos</h2>
+  </div>
+     <!-- PORTAFOLIO -->
+<section class="portafolio" id="portafolio">
+  <div class="content-section">
+    <h2><span>Portafolio</span></h2>
+    <p>Estos son algunos de mis proyectos más recientes, donde he aplicado mis habilidades en desarrollo web y diseño.</p>
+
+    <div class="galeria" id="galeria">
+      <a href="pdf/sem02.pdf" target="_blank" class="proyecto">
+        <img src="/img/BASE05.jpg" alt="Proyecto 2">
+        <div class="overlay">
+          <h3>sem 01</h3>
+          <p>HTML_CSS_JS</p>
+        </div>
+      </a>
+      <a href="pdf/sem03.pdf" target="_blank" class="proyecto">
+        <img src="/img/BASE05.jpg" alt="Proyecto 2">
+        <div class="overlay">
+          <h3>sem 02</h3>
+          <p>HTML_CSS_JS</p>
+        </div>
+      </a>
+
+      <a href="https://docs.google.com/document/d/1PL6-B60KgZ3es78rjmdRorlCScP5E_E57SwQ9cGUYJU/edit?usp=sharing" target="_blank" class="proyecto">
+        <img src="/img/BASE05.jpg" alt="Proyecto 2">
+        <div class="overlay">
+          <h3>sem 03</h3>
+          <p>HTML_CSS_JS</p>
+        </div>
+      </a>
+      <a href="pdf/sem05.pdf" target="_blank" class="proyecto">
+        <img src="/img/BASE05.jpg" alt="Proyecto 2">
+        <div class="overlay">
+          <h3>sem 04</h3>
+          <p>HTML_CSS_JS</p>
+        </div>
+      </a>
+      <a href="https://docs.google.com/document/d/1TqqRIHsfCw_EPBMD7NglAT2Tucn7sjpPBOnmgocxvi8/edit?usp=sharing" target="_blank" class="proyecto">
+        <img src="/img/BASE05.jpg" alt="Proyecto 2">
+        <div class="overlay">
+          <h3>sem 05</h3>
+          <p>HTML_CSS_JS</p>
+        </div>
+      </a>
+      <a href="https://docs.google.com/document/d/1qCM67hC9yidNhXHR5DE2oPbgy6XDwVN7kzzxYdFKuRw/edit?usp=sharing" target="_blank" class="proyecto">
+        <img src="/img/BASE05.jpg" alt="Proyecto 2">
+        <div class="overlay">
+          <h3>sem 06</h3>
+          <p>HTML_CSS_JS</p>
+        </div>
+      </a>
+      <a href="https://docs.google.com/document/d/1oCBL3_VTgmcm2FEZidm4WrpmPivaOde1yWmb0WSr0mc/edit?usp=sharing" target="_blank" class="proyecto">
+        <img src="/img/BASE05.jpg" alt="Proyecto 2">
+        <div class="overlay">
+          <h3>sem 07</h3>
+          <p>HTML_CSS_JS</p>
+        </div>
+      </a>
+      <a href="https://docs.google.com/document/d/1__sQv7Vn2b-SIrMKu2A8-p8VXI2wpNW-SDz-ExLl5Io/edit?usp=sharing" target="_blank" class="proyecto">
+        <img src="/img/BASE05.jpg" alt="Proyecto 2">
+        <div class="overlay">
+          <h3>sem 08</h3>
+          <p>HTML_CSS_JS</p>
+        </div>
+      </a>
+      <a href="https://docs.google.com/document/d/12_s0bw8UTgFGSgigRJYgc8zPFXxNPQa20L3dKgs3sLo/edit?usp=sharing" target="_blank" class="proyecto">
+        <img src="/img/BASE05.jpg" alt="Proyecto 2">
+        <div class="overlay">
+          <h3>sem 15</h3>
+          <p>HTML_CSS_JS</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<script>
+
+    
+ const fileInput = document.getElementById('projectFile');
+const fileNameDisplay = document.getElementById('fileNameDisplay');
+
+fileInput.addEventListener('change', () => {
+  const file = fileInput.files[0];
+  if (file) {
+    fileNameDisplay.textContent = `Archivo seleccionado: ${file.name}`;
+  } else {
+    fileNameDisplay.textContent = '';
+  }
+});
+
+
+  // Cargar desde localStorage al iniciar
+  window.addEventListener('load', () => {
+    const stored = localStorage.getItem('projects');
+    if (stored) {
+      projects = JSON.parse(stored);
+      renderProjects();
+    }
+  });
+
+  function renderProjects() {
+    const container = document.getElementById('projectList');
+    container.innerHTML = '<h2>Proyectos Subidos</h2>';
+    projects.forEach((project, index) => {
+      container.innerHTML += `
+        <div class="project" style="margin-bottom: 30px; padding: 15px; border: 1px solid #ccc; border-radius: 10px;">
+          <strong>${project.name}</strong>
+          <p>${project.desc}</p>
+
+          ${project.fileName ? `
+            <p class="file-name">Archivo: ${project.fileName}</p>
+            <a href="${project.fileContent}" target="_blank" style="color: #007BFF; text-decoration: underline; margin-right: 15px;">📄 Ver documento PDF</a>
+            <a href="${project.fileContent}" download="${project.fileName}" style="color: green; text-decoration: underline;">⬇️ Descargar PDF</a>
+          ` : ''}
+
+          <div class="actions" style="margin-top: 10px;">
+            <button onclick="editProject(${index})">Editar</button>
+            <button onclick="deleteProject(${index})">Eliminar</button>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  function addProject() {
+    const name = document.getElementById('projectName').value.trim();
+    const desc = document.getElementById('projectDesc').value.trim();
+    const file = fileInput.files[0];
+
+    if (!name || !desc) {
+      alert('Completa todos los campos requeridos');
+      return;
+    }
+
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const fileContent = e.target.result;
+
+        projects.push({
+          name,
+          desc,
+          fileName: file.name,
+          fileContent: fileContent
+        });
+
+        saveProjects();
+        resetForm();
+        renderProjects();
+      };
+      reader.readAsDataURL(file); // PDF como base64
+    } else {
+      projects.push({
+        name,
+        desc,
+        fileName: null,
+        fileContent: null
+      });
+
+      saveProjects();
+      resetForm();
+      renderProjects();
+    }
+  }
+
+  function deleteProject(index) {
+    if (confirm('¿Estás seguro de eliminar este proyecto?')) {
+      projects.splice(index, 1);
+      saveProjects();
+      renderProjects();
+    }
+  }
+
+  function editProject(index) {
+    const newName = prompt('Nuevo nombre del proyecto:', projects[index].name);
+    const newDesc = prompt('Nueva descripción:', projects[index].desc);
+    if (newName && newDesc) {
+      projects[index].name = newName;
+      projects[index].desc = newDesc;
+      saveProjects();
+      renderProjects();
+    }
+  }
+
+  function saveProjects() {
+    localStorage.setItem('projects', JSON.stringify(projects));
+  }
+
+  function resetForm() {
+    document.getElementById('projectName').value = '';
+    document.getElementById('projectDesc').value = '';
+    fileInput.value = '';
+    fileNameDisplay.textContent = '';
+  }
+</script>
+
+</body>
+</html>
